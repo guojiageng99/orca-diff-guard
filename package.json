@@ -1,6 +1,6 @@
 {
   "name": "orca-diff-guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "100% local security gate and diff risk radar for multi-agent Git worktrees in Stably AI Orca.",

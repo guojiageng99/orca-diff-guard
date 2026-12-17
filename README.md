@@ -4,7 +4,23 @@
 
 When multiple coding agents work in parallel across separate Git worktrees, it is easy to miss leaked credentials, risky dependency scripts, silent TLS bypasses, Trojan Source characters, or out-of-scope edits. **Diff Guard** scans your local Orca Git worktrees automatically—making no network or telemetry requests of its own, with zero runtime dependencies—so you can review high-risk diffs in one sidebar panel before committing or opening a PR.
 
-> **Scope note (v0.1.0):** Diff Guard is an **advisory local scanner**, not a pre-commit blocker or a full SAST/secret-scanning replacement. It surfaces high-signal diff risks quickly and transparently reports whenever scan coverage is partial.
+> **Scope note (v0.1.x):** Diff Guard is an **advisory local scanner**, not a pre-commit blocker or a full SAST/secret-scanning replacement. It surfaces high-signal diff risks quickly and transparently reports whenever scan coverage is partial.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/diff-guard-critical-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="images/diff-guard-critical-light.png" />
+    <img alt="Diff Guard sidebar panel highlighting critical secret, supply-chain, and Trojan Source findings" src="images/diff-guard-critical-dark.png" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/diff-guard-coverage-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="images/diff-guard-coverage-light.png" />
+    <img alt="Diff Guard blast radius, auth-path alerts, and partial scan coverage details" src="images/diff-guard-coverage-dark.png" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -50,7 +66,16 @@ When multiple coding agents work in parallel across separate Git worktrees, it i
 - **Orca Desktop**: `>= 1.4.248`
 - **Git**: Available in `PATH` on the local machine
 
-### Load Locally for Development / Evaluation
+### Install from the Orca Community Plugin Catalog (Recommended)
+
+Diff Guard is listed in the official [Orca Community Plugins](https://onorca.dev/plugins/) catalog (`guojiageng99.diff-guard`):
+
+1. Open **Settings → Plugins** in Orca Desktop.
+2. If you haven't added the community marketplace yet, click **Add marketplace** with URL `https://github.com/stablyai/orca-community-plugins.git` (ref `main`).
+3. Search for **Diff Guard** (`guojiageng99.diff-guard`), review the requested permissions, and click **Install**.
+4. Open **Diff Guard** from Orca's right sidebar.
+
+### Load Locally for Development
 
 1. Clone this repository to a local folder.
 2. Load it in Orca via **Settings → Plugins → Development folders…**, or via the Orca CLI:

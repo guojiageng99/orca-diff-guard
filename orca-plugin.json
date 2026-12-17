@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "diff-guard",
   "name": "Diff Guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "guojiageng99",
     "url": "https://github.com/guojiageng99"
@@ -12,6 +12,32 @@
   "homepage": "https://github.com/guojiageng99/orca-diff-guard#readme",
   "license": "MIT",
   "description": "Scan local Git worktrees for exposed credentials, risky dependency changes, suspicious commands, and unexpectedly large diffs. Review findings across agents and export Markdown reports.",
+  "screenshots": [
+    {
+      "path": "images/diff-guard-critical-dark.png",
+      "alt": "Diff Guard panel in dark theme showing three critical findings: a redacted OpenAI key, a postinstall script, and a Trojan Source character",
+      "caption": "Flagship risk radar: catch leaked secrets, lifecycle scripts, and Trojan Source characters across worktrees.",
+      "theme": "dark"
+    },
+    {
+      "path": "images/diff-guard-critical-light.png",
+      "alt": "Diff Guard panel in light theme showing three critical findings: a redacted OpenAI key, a postinstall script, and a Trojan Source character",
+      "caption": "Flagship risk radar: catch leaked secrets, lifecycle scripts, and Trojan Source characters across worktrees.",
+      "theme": "light"
+    },
+    {
+      "path": "images/diff-guard-coverage-dark.png",
+      "alt": "Diff Guard panel in dark theme showing partial scan coverage details with auth-path, blast-radius, and lockfile churn findings",
+      "caption": "Blast radius, auth-path alerts, and fail-honest partial coverage details.",
+      "theme": "dark"
+    },
+    {
+      "path": "images/diff-guard-coverage-light.png",
+      "alt": "Diff Guard panel in light theme showing partial scan coverage details with auth-path, blast-radius, and lockfile churn findings",
+      "caption": "Blast radius, auth-path alerts, and fail-honest partial coverage details.",
+      "theme": "light"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.248"
   },

@@ -19,10 +19,10 @@ jobs:
         node: [22, 24]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
 
@@ -49,6 +49,9 @@ jobs:
           assert.ok(existsSync(manifest.main), `main entry missing: ${manifest.main}`)
           for (const panel of manifest.contributes?.panels || []) {
             assert.ok(existsSync(panel.entry), `panel entry missing: ${panel.entry}`)
+          }
+          for (const shot of manifest.screenshots || []) {
+            assert.ok(existsSync(shot.path), `screenshot missing: ${shot.path}`)
           }
           assert.equal(
             Object.keys(pkg.dependencies || {}).length,
