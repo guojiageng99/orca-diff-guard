@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }} / Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run scanner & Git E2E test suite
+        run: node --test tests/*.test.mjs
+
+      - name: Verify manifest compliance & zero runtime dependencies
+        shell: bash
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict'
+          import { existsSync, readFileSync } from 'node:fs'
+
+          const manifest = JSON.parse(readFileSync('orca-plugin.json', 'utf8'))
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+
+          assert.equal(manifest.manifestVersion, 2, 'manifestVersion must be 2')
+          assert.equal(manifest.id, 'diff-guard', 'id must be diff-guard')
+          assert.equal(manifest.id.startsWith('orca-'), false, 'id must not start with orca-')
+          assert.equal('publisher' in manifest, false, 'deprecated publisher field must be omitted')
+          assert.equal(manifest.execution, 'trusted-worker')
+          assert.equal(manifest.pluginApi, 1)
+          assert.equal(manifest.license, 'MIT')
+          assert.ok(existsSync(manifest.main), `main entry missing: ${manifest.main}`)
+          for (const panel of manifest.contributes?.panels || []) {
+            assert.ok(existsSync(panel.entry), `panel entry missing: ${panel.entry}`)
+          }
+          assert.equal(
+            Object.keys(pkg.dependencies || {}).length,
+            0,
+            'package.json must have zero runtime dependencies'
+          )
+          assert.ok(existsSync('LICENSE'), 'LICENSE file must exist')
+          assert.ok(existsSync('README.md'), 'README.md must exist')
+          console.log('Manifest and repository invariants OK:', manifest.id, manifest.version)
+          EOF

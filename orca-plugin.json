@@ -1,0 +1,111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "diff-guard",
+  "name": "Diff Guard",
+  "version": "0.1.0",
+  "author": {
+    "name": "guojiageng99",
+    "url": "https://github.com/guojiageng99"
+  },
+  "repository": "https://github.com/guojiageng99/orca-diff-guard",
+  "homepage": "https://github.com/guojiageng99/orca-diff-guard#readme",
+  "license": "MIT",
+  "description": "Scan local Git worktrees for exposed credentials, risky dependency changes, suspicious commands, and unexpectedly large diffs. Review findings across agents and export Markdown reports.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "notifications:show" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "diff-guard",
+        "title": "Diff Guard",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "risk-status",
+        "text": "Guard: Ready",
+        "icon": "gauge",
+        "tone": "neutral",
+        "tooltip": "Diff Guard — Click to rescan all local worktrees",
+        "command": "diff-guard.scan"
+      }
+    ],
+    "events": [
+      { "on": "agent.status.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "workspace.changed" }
+    ],
+    "commands": [
+      {
+        "id": "diff-guard.scan",
+        "title": "Diff Guard: Scan All Worktrees"
+      }
+    ],
+    "settings": [
+      {
+        "key": "autoScanOnAgentDone",
+        "type": "boolean",
+        "title": "Auto-scan when agent finishes",
+        "description": "Automatically rescan the worktree after an agent enters done or waiting state.",
+        "default": true
+      },
+      {
+        "key": "notifyOnCritical",
+        "type": "boolean",
+        "title": "Notify on new critical findings",
+        "description": "Show a desktop notification when newly detected critical risks appear.",
+        "default": true
+      },
+      {
+        "key": "maxFilesThreshold",
+        "type": "integer",
+        "title": "Blast radius: max changed files",
+        "description": "Warn (BLR-001) when a single worktree modifies more than this many files.",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 5000
+      },
+      {
+        "key": "maxLinesThreshold",
+        "type": "integer",
+        "title": "Blast radius: max changed lines",
+        "description": "Warn (BLR-002) when a single worktree has more than this many added + deleted lines.",
+        "default": 1500,
+        "minimum": 10,
+        "maximum": 100000
+      },
+      {
+        "key": "enableSensitivePathRule",
+        "type": "boolean",
+        "title": "Flag auth and security paths (SUP-003)",
+        "description": "Emit a warning when files in auth, security, permission, RBAC, OAuth, JWT, or middleware paths change.",
+        "default": true
+      },
+      {
+        "key": "ignorePaths",
+        "type": "string",
+        "title": "Ignored path patterns",
+        "description": "Comma-separated path prefixes or globs to skip during scanning (e.g. docs/, fixtures/**, *.snap).",
+        "placeholder": "docs/, fixtures/**, *.snap",
+        "default": ""
+      }
+    ]
+  }
+}
